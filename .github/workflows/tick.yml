@@ -1,6 +1,6 @@
-# Starts the workflow "collect" in the private repository AHDeals every hour. GitHub's schedule does not fire there
+# Starts the workflow "collect" in the private repository AHDeals-private every hour. GitHub's schedule does not fire there
 # (private repositories, since 2026), here it does. No data in this repository: only the call.
-# Needs the secret AHDEALS_TOKEN: a fine-grained token with "Actions: read and write" on AHDeals only.
+# Needs the secret AHDEALS_TOKEN: a fine-grained token with "Actions: read and write" on AHDeals-private only (AHDeals until 3.12.2026: renamed, the token follows).
 name: tick
 
 on:
@@ -22,7 +22,7 @@ jobs:
           TOKEN: ${{ secrets.AHDEALS_TOKEN }}
         run: |
           curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/erikkjorrefjordpriv/AHDeals/actions/workflows/collect.yml/dispatches \
+            https://api.github.com/repos/erikkjorrefjordpriv/AHDeals-private/actions/workflows/collect.yml/dispatches \
             -d '{"ref":"main"}'
 
   keepalive:
